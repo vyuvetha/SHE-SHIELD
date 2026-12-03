@@ -1,15 +1,16 @@
 
-
-const CACHE_NAME = "she-shield-v3";
+const CACHE_NAME = "she-shield-v4";
 
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
+    "./safety-tips.html",
     "./style.css",
     "./script.js",
     "./manifest.json",
     "./icon-192.png",
     "./icon-512.png"
+    
 ];
 
 // Install Service Worker
@@ -40,6 +41,7 @@ self.addEventListener("activate", event => {
 
 // Fetch cached files
 self.addEventListener("fetch", event => {
+
     if (event.request.method !== "GET") return;
 
     const url = new URL(event.request.url);
@@ -47,13 +49,15 @@ self.addEventListener("fetch", event => {
     if (url.origin !== self.location.origin) return;
 
     if (event.request.mode === "navigate") {
-        event.respondWith(
-            fetch(event.request).catch(() => {
-                return caches.match("./index.html");
-            })
-        );
-        return;
-    }
+    event.respondWith(
+        fetch(event.request).catch(() => {
+            return caches.match(event.request).then(response => {
+                return response || caches.match("./index.html");
+            });
+        })
+    );
+    return;
+}
 
     event.respondWith(
         caches.match(event.request).then(cachedResponse => {

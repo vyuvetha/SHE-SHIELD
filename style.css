@@ -130,3 +130,34 @@ footer {
     margin-top: 8px;
     background: #e6004c;
 }
+/* SAFETY TIPS PAGE */
+
+.safety-page {
+    max-width: 650px;
+    margin: auto;
+}
+
+.safety-card {
+    text-align: left;
+    border-left: 5px solid #9b2675;
+    transition: transform 0.2s ease;
+}
+
+.safety-card h2 {
+    margin-bottom: 15px;
+}
+
+.safety-card p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.safety-page button {
+    padding: 14px 25px;
+    background: #9b2675;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
